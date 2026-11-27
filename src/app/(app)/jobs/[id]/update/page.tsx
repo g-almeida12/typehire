@@ -17,7 +17,7 @@ export default async function JobUpdatePage(
   return (
     <main className="w-full max-w-lg pb-4 mx-auto">
       <section>
-        <div className="mt-4">
+         <div className="mt-4">
           <BackButton />
         </div>
 
@@ -30,9 +30,7 @@ export default async function JobUpdatePage(
         <h1 className="mt-8 mb-4 text-2xl font-semibold">
           Atualize os dados da sua vaga
         </h1>
-      </section>
-
-      <section>
+        
         <Suspense fallback={<SkeletonJobForm />}>
           <JobFormContent props={props} />
         </Suspense>

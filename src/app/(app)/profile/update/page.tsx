@@ -14,15 +14,13 @@ import { Suspense } from "react";
 export default function ProfileUpdate() {
   return (
     <main className="w-full max-w-lg mx-auto pb-4">
-      <section>
-        <div className="mt-4">
-          <BackButton />
-        </div>
+      <div className="mt-4">
+        <BackButton />
+      </div>
 
-        <h1 className="mt-8 mb-6 text-2xl font-semibold">
-          Atualize seus dados pessoais
-        </h1>
-      </section>
+      <h1 className="mt-8 mb-6 text-2xl font-semibold">
+        Atualize seus dados pessoais
+      </h1>
 
       <Suspense fallback={<ProfileFormSectionFallback />}>
         <ProfileFormSection />
@@ -34,11 +32,7 @@ export default function ProfileUpdate() {
 async function ProfileFormSection() {
   const user = (await getCurrentUserData())!;
 
-  return (
-    <section>
-      <ProfileUpdateForm user={user} key={user.id} />
-    </section>
-  );
+  return <ProfileUpdateForm user={user} key={user.id} />;
 }
 
 function ProfileFormSectionFallback() {

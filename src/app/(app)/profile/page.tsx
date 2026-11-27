@@ -12,11 +12,9 @@ import { AuthActionsWrapper } from "@/components/(auth)/AuthActionsWrapper";
 export default function ProfilePage() {
   return (
     <main className="w-full max-w-lg pb-4 mx-auto">
-      <section>
-        <div className="mt-4">
-          <BackButton />
-        </div>
-      </section>
+      <div className="mt-4 mb-8">
+        <BackButton />
+      </div>
 
       <Suspense fallback={<SkeletonProfileContent isCurrentUser />}>
         <ProfileContent />

@@ -9,11 +9,11 @@ export default function CompanyCreatePage() {
   return (
     <main className="w-full max-w-lg pb-4 mx-auto">
       <section>
-        <div className="mt-4">
+        <div className="mt-4 mb-8">
           <BackButton />
         </div>
 
-        <h1 className="mt-8 mb-4 text-2xl font-semibold">
+        <h1 className="mb-4 text-2xl font-semibold">
           Crie a conta da sua empresa no TypeHire
         </h1>
         <p>
@@ -21,9 +21,7 @@ export default function CompanyCreatePage() {
           TypeHire, pode gerenciar vagas e convidar outros para trabalhar com
           você.
         </p>
-      </section>
-
-      <section>
+        
         <Suspense fallback={<SkeletonCompanyForm />}>
           <CompanyFormContent />
         </Suspense>

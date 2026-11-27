@@ -69,7 +69,7 @@ async function EmailVerificationContent({
   return (
     <div className="max-w-lg mx-auto">
       <Navbar onlyBrand />
-      <main className="">
+      <main>
         <section>
           <div className="mt-4 mb-10">
             <BackButton />

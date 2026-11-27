@@ -14,16 +14,13 @@ export default async function CompanyUpdatePage(
   return (
     <main className="w-full max-w-lg pb-4 mx-auto">
       <section>
-        <div className="mt-4">
+        <div className="mt-4 mb-8">
           <BackButton />
         </div>
 
-        <h1 className="mt-8 mb-6 text-2xl font-semibold">
+        <h1 className="mb-6 text-2xl font-semibold">
           Atualize os dados da sua empresa
         </h1>
-      </section>
-
-      <section>
         <Suspense fallback={<SkeletonCompanyForm />}>
           <CompanyFormContent props={props} />
         </Suspense>

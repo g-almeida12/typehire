@@ -3,7 +3,7 @@ import { CompanyProfile } from "@/components/company/CompanyProfile";
 import { JobForm } from "@/components/job/JobForm";
 import {
   SkeletonCompanyProfile,
-  SkeletonJobForm
+  SkeletonJobForm,
 } from "@/components/skeletons";
 import { getCompanyByIdAction } from "@/lib/modules/company";
 import { getSearchParam, truncateText } from "@/utils/string";
@@ -33,9 +33,7 @@ export default async function JobCreatePage(props: PageProps<"/jobs/create">) {
           Mantenha sua vaga atualizada e dê feedback aos candidatos
           regularmente.
         </p>
-      </section>
 
-      <section>
         <Suspense fallback={<SkeletonJobForm />}>
           <JobFormContent searchParams={props.searchParams} />
         </Suspense>
@@ -46,7 +44,7 @@ export default async function JobCreatePage(props: PageProps<"/jobs/create">) {
 
 async function CompanyHeader({ props }: { props: PageProps<"/jobs/create"> }) {
   const queries = await props.searchParams;
-  const companyId = getSearchParam(queries, 'companyId');
+  const companyId = getSearchParam(queries, "companyId");
   const companyResponse = await getCompanyByIdAction(companyId);
 
   if (!companyResponse.success) {
@@ -66,9 +64,13 @@ async function CompanyHeader({ props }: { props: PageProps<"/jobs/create"> }) {
   );
 }
 
-async function JobFormContent({ searchParams }: { searchParams: SearchParams }) {
+async function JobFormContent({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
   const queries = await searchParams;
-  const companyId = getSearchParam(queries, 'companyId');
+  const companyId = getSearchParam(queries, "companyId");
 
   return <JobForm companyId={companyId} key={companyId} />;
 }
@@ -77,7 +79,7 @@ export async function generateMetadata(
   props: PageProps<"/jobs/create">,
 ): Promise<Metadata> {
   const queries = await props.searchParams;
-  const companyId = getSearchParam(queries, 'companyId');
+  const companyId = getSearchParam(queries, "companyId");
   const companyResponse = await getCompanyByIdAction(companyId);
 
   if (!companyResponse.success) {
