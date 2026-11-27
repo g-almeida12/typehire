@@ -12,12 +12,10 @@ import { Params } from "@/utils/types";
 
 export default function ProfilePage(props: PageProps<"/users/[id]">) {
   return (
-    <main className="pb-4">
-      <section>
-        <div className="mt-4">
-          <BackButton />
-        </div>
-      </section>
+    <main className="w-full max-w-lg pb-4 mx-auto">
+      <div className="mt-4 mb-8">
+        <BackButton />
+      </div>
 
       <Suspense fallback={<SkeletonProfileContent />}>
         <ProfileContent params={props.params} />
@@ -45,9 +43,11 @@ async function ProfileContent({ params }: { params: Params }) {
 
       <hr className="mt-4 mb-8" />
 
-      <ProfileSocialMediasSection user={user} />
-      <ProfileSkillsSection skills={user.skills} />
-      <ProfileMembershipsSection companies={user.companies} userId={user.id} />
+      <div className="space-y-8">
+        <ProfileSocialMediasSection user={user} />
+        <ProfileSkillsSection skills={user.skills} />
+        <ProfileMembershipsSection companies={user.companies} userId={user.id} />
+      </div>
     </>
   );
 }
