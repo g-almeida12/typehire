@@ -14,7 +14,7 @@ import { Suspense } from "react";
 export default function ProfileUpdate() {
   return (
     <main className="w-full max-w-lg mx-auto pb-4">
-      <div className="mt-4">
+      <div className="size-6 mt-6 mb-4">
         <BackButton />
       </div>
 
@@ -39,7 +39,7 @@ function ProfileFormSectionFallback() {
   return (
     <div className="flex flex-col gap-8" aria-busy="true">
       <div>
-        <SkeletonText customClassName=" w-60 h-5 mb-6 rounded-md bg-background-200" />
+        <SkeletonText customClassName="w-60 h-5 mb-4 rounded-md bg-background-200" />
 
         {/* Inputs */}
         <div className="flex flex-col gap-4">
@@ -52,13 +52,13 @@ function ProfileFormSectionFallback() {
 
       {/* Social medias */}
       <div>
-        <SkeletonText customClassName=" w-60 h-5 mb-6 rounded-md bg-background-200" />
+        <SkeletonText customClassName="w-60 h-5 mb-4 rounded-md bg-background-200" />
         <SkeletonSocialMedias />
       </div>
 
       {/* Skills */}
       <div>
-        <SkeletonText customClassName="w-60 h-5 mb-6 rounded-md bg-background-200" />
+        <SkeletonText customClassName="w-60 h-5 mb-10 rounded-md bg-background-200" />
         <SkeletonInput variant="input" />
         <div className="mt-4">
           <SkeletonSkills />

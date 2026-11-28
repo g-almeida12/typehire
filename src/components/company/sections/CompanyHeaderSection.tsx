@@ -13,7 +13,7 @@ export function CompanyHeaderSection({
   company,
 }: CompanyHeaderSectionProps) {
   return (
-    <section className="mt-4">
+    <section>
       {userRole !== "USER" && (
         <InfoTag
           label={userRole === "CREATOR" ? "Sua empresa" : "Você é membro"}

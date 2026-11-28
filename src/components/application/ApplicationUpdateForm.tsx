@@ -147,7 +147,7 @@ export function ApplicationUpdateForm({
 
             {error && <ErrorMessage message={error} />}
 
-            <hr className="my-6" />
+            <hr className="mt-6 mb-10" />
 
             <div className="flex flex-col gap-1">
               <Button

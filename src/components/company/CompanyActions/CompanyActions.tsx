@@ -9,7 +9,7 @@ interface CompanyActionsProps {
 
 export function CompanyActions({ company, userId }: CompanyActionsProps) {
   return (
-    <div className="h-6 flex flex-row items-center justify-between">
+    <div className="h-6 flex flex-row items-center justify-between mt-4 mb-8">
       <BackButton />
       {company.createdBy === userId && (
         <div className="mb-2 ml-auto">

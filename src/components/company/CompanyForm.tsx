@@ -108,17 +108,17 @@ export function CompanyForm({ company, currentUserEmail }: CompanyFormProps) {
   return (
     <form
       onSubmit={handleSubmit(handleButtonClick)}
-      className="flex flex-col gap-8 mt-6"
+      className="space-y-8"
       autoComplete="off"
     >
       {errors.root?.message && <ErrorMessage message={errors.root?.message} />}
 
       {/* Company base info */}
       <fieldset>
-        <legend className="text-xl font-medium mb-3">
+        <legend className="mb-4 text-xl font-medium">
           Informações públicas
         </legend>
-        <div className="flex flex-col gap-2">
+        <div className="space-y-4">
           <Input
             {...register("name")}
             Icon={AtSignIcon}
@@ -167,7 +167,7 @@ export function CompanyForm({ company, currentUserEmail }: CompanyFormProps) {
 
       {/* Memberships */}
       <fieldset>
-        <legend className="text-xl font-medium">Convide sua equipe</legend>
+        <legend className="mb-4 text-xl font-medium">Convide sua equipe</legend>
         <p className="mb-3">
           Associe outras pessoas para lhe ajudar no gerenciamento de vagas.
         </p>

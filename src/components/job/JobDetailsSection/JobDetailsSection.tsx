@@ -69,11 +69,9 @@ async function JobContent({ searchParams }: { searchParams: SearchParams }) {
 
 function JobSectionFallback() {
   return (
-    <div>
-      <p className="text-sm text-background-300">
-        Selecione uma vaga da lista e veja todos os detalhes, como localização,
-        experiência necessária, salário e descrição detalhada.
-      </p>
-    </div>
+    <p className="hidden text-sm text-background-300 md:block">
+      Selecione uma vaga da lista e veja todos os detalhes, como localização,
+      experiência necessária, salário e descrição detalhada.
+    </p>
   );
 }

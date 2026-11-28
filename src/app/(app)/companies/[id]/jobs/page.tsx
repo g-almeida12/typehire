@@ -25,21 +25,22 @@ export default function CompanyJobsPage(
     <div className="flex min-h-0 flex-col md:h-dvh">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col pb-4">
-        <div className="w-full max-w-lg pb-4 mx-auto">
-          <div className="min-h-0 mt-10 mb-4 shrink-0">
+        <section className="w-full max-w-lg mx-auto">
+          <div className="min-h-0 mt-4 mb-8 shrink-0">
             <Suspense fallback={<CompanyHeaderFallback />}>
               <CompanyJobsHeader props={props} />
             </Suspense>
           </div>
-          <div className="shrink-0">
-            <h1 className="mb-2 mt-8 text-lg font-medium text-left text-background-300">
+
+          <div className="shrink-0 ">
+            <h1 className="mb-2 mt-8 text-lg text-left text-background-300">
               Pesquise por vagas
             </h1>
             <SearchInput placeholder="Encontre sua próxima vaga" />
           </div>
-        </div>
+        </section>
 
-        <hr className="opacity-0 md:opacity-100 mt-8 border-background-500" />
+        <hr className="mt-3 mb-6 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
           <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto">
@@ -87,8 +88,8 @@ async function CompanyJobsHeader({
         : "USER";
 
   return (
-    <div className="mt-4">
-      <div className="flex flex-row items-center justify-between">
+    <div>
+      <div className="h-6 flex flex-row items-center justify-between">
         <BackButton />
 
         {USER_ROLE !== "USER" && (
@@ -102,11 +103,13 @@ async function CompanyJobsHeader({
         )}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-2">
         {USER_ROLE !== "USER" && (
-          <InfoTag
-            label={USER_ROLE === "CREATOR" ? "Sua empresa" : "Você é membro"}
-          />
+          <div className="mt-4">
+            <InfoTag
+              label={USER_ROLE === "CREATOR" ? "Sua empresa" : "Você é membro"}
+            />
+          </div>
         )}
         <CompanyProfile
           company={companyResponse.data}

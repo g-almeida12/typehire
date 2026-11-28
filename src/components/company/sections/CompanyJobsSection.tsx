@@ -15,7 +15,7 @@ export function CompanyJobsSection({
   company,
 }: CompanyJobsSectionProps) {
   return (
-    <section className="mt-8">
+    <section>
       <h2 className="mb-4 text-xl font-medium">Vagas abertas no momento</h2>
 
       <ul className="flex flex-col gap-2">

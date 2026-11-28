@@ -108,17 +108,17 @@ export function JobForm({ job, companyId }: JobFormProps) {
   return (
     <form
       onSubmit={handleSubmit(handleButtonClick)}
-      className="flex flex-col gap-8 mt-6"
+      className="space-y-8"
       autoComplete="off"
     >
       {errors.root?.message && <ErrorMessage message={errors.root?.message} />}
 
       {/* Job base info */}
       <fieldset>
-        <legend className="text-xl font-medium mb-3">
+        <legend className="mb-4 text-xl font-medium">
           Informações públicas
         </legend>
-        <div className="flex flex-col gap-2">
+        <div className="space-y-4">
           <Input
             {...register("title")}
             Icon={AtSignIcon}
@@ -183,7 +183,9 @@ export function JobForm({ job, companyId }: JobFormProps) {
 
       {/* Skills */}
       <fieldset>
-        <legend className="text-xl font-medium">Habilidades necessárias</legend>
+        <legend className="mb-4 text-xl font-medium">
+          Habilidades necessárias
+        </legend>
         <SkillsDropdown
           label="Adicione uma nova habilidade"
           control={control}

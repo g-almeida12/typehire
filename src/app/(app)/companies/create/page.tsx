@@ -13,10 +13,10 @@ export default function CompanyCreatePage() {
           <BackButton />
         </div>
 
-        <h1 className="mb-4 text-2xl font-semibold">
+        <h1 className="mt-8 mb-2 text-2xl font-semibold">
           Crie a conta da sua empresa no TypeHire
         </h1>
-        <p>
+        <p className="mb-6">
           Ao registrar uma nova empresa, você se torna o responsável por ela no
           TypeHire, pode gerenciar vagas e convidar outros para trabalhar com
           você.

@@ -16,20 +16,20 @@ export default async function JobCreatePage(props: PageProps<"/jobs/create">) {
   return (
     <main className="w-full max-w-lg pb-4 mx-auto">
       <section>
-        <div className="mt-4">
+        <div className="h-6 mt-4 mb-2">
           <BackButton />
         </div>
 
-        <div className="my-8">
+        <div className="mb-8">
           <Suspense fallback={<SkeletonCompanyProfile />}>
             <CompanyHeader props={props} />
           </Suspense>
         </div>
 
-        <h1 className="mt-8 mb-3 text-2xl font-semibold">
+        <h1 className="mt-8 mb-2 text-2xl font-semibold">
           Crie uma nova vaga para sua empresa
         </h1>
-        <p>
+        <p className="mb-6">
           Mantenha sua vaga atualizada e dê feedback aos candidatos
           regularmente.
         </p>

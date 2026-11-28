@@ -17,20 +17,16 @@ export default function CompanyPage(props: PageProps<"/companies/[id]">) {
       <Navbar />
       <main className="w-full max-w-lg pb-4 mx-auto">
         <Suspense>
-          <CompanyContent
-            params={props.params}
-          />
+          <section>
+            <CompanyContent params={props.params} />
+          </section>
         </Suspense>
       </main>
     </>
   );
 }
 
-async function CompanyContent({
-  params,
-}: {
-  params: Params;
-}) {
+async function CompanyContent({ params }: { params: Params }) {
   const companyId = (await params).id;
   const [userId, companyResponse] = await Promise.all([
     getCurrentUserId(),
@@ -54,17 +50,19 @@ async function CompanyContent({
         : "USER";
 
   return (
-    <section className="mt-4">
+    <>
       <CompanyActions company={companyResponse.data} userId={userId!} />
 
-      <CompanyHeaderSection userRole={USER_ROLE} company={company} />
-      <CompanyJobsSection userRole={USER_ROLE} company={company} />
-      <CompanyMembersSection
-        userRole={USER_ROLE}
-        company={company}
-        currentUserId={userId!}
-      />
-    </section>
+      <div className="space-y-8">
+        <CompanyHeaderSection userRole={USER_ROLE} company={company} />
+        <CompanyJobsSection userRole={USER_ROLE} company={company} />
+        <CompanyMembersSection
+          userRole={USER_ROLE}
+          company={company}
+          currentUserId={userId!}
+        />
+      </div>
+    </>
   );
 }
 

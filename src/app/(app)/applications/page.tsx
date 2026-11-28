@@ -18,25 +18,25 @@ export default async function ApplicationsPage(
     <div className="flex min-h-0 flex-col md:h-dvh">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col pb-4">
-        <section className="w-full max-w-lg pb-4 mx-auto">
-          <div className="mt-10 mb-7">
+        <section className="w-full max-w-lg mx-auto">
+          <div className="mt-4 mb-8">
             <BackButton />
           </div>
 
-          <h1 className="mb-2 text-xl font-medium">Suas candidaturas</h1>
+          <h1 className="mb-4 text-xl font-medium">Suas candidaturas</h1>
           <ApplicationFilterDropdown />
         </section>
 
-        <hr className="mt-8 mb-2 border-background-500 md:mb-0" />
+        <hr className="mt-3 mb-6 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-          <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto">
+          <section className="min-w-0 md:pr-2 md:overflow-y-auto">
             <Suspense fallback={<ApplicationListFallback />}>
               <ApplicationListContent props={props} />
             </Suspense>
           </section>
 
-          <div className="relative min-w-0 md:pt-12 md:overflow-y-auto">
+          <div className="relative min-w-0 md:pt-9 md:overflow-y-auto">
             <JobDetailsSection searchParams={props.searchParams} />
           </div>
         </div>
@@ -73,7 +73,7 @@ async function ApplicationListContent({
   return (
     <div>
       {applicationResponse.data.pagination.total > 0 && (
-        <p className="mb-4 text-background-300">
+        <p className="mb-3 text-background-300">
           {applicationResponse.data.pagination.total}{" "}
           {applicationResponse.data.pagination.total === 1
             ? "candidatura encontrada"

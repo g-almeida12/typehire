@@ -58,13 +58,13 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
   return (
     <form
       onSubmit={handleSubmit(handleUserUpdate)}
-      className="flex flex-col gap-8 mt-6"
+      className="space-y-8"
       autoComplete="off"
     >
       {errors.root?.message && <ErrorMessage message={errors.root?.message} />}
       <fieldset>
-        <legend className="text-xl font-medium">Informações pessoais</legend>
-        <div className="flex flex-col gap-2 mt-2">
+        <legend className="mb-4 text-xl font-medium">Informações pessoais</legend>
+        <div className="space-y-4">
           <Input
             {...register("name")}
             Icon={UserCircleIcon}
@@ -116,8 +116,8 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
       </fieldset>
 
       <fieldset>
-        <legend className="text-xl font-medium">Suas redes sociais</legend>
-        <div className="flex flex-col gap-2 mt-2">
+        <legend className="mb-4 text-xl font-medium">Suas redes sociais</legend>
+        <div className="space-y-4">
           <Input
             {...register("githubUrl")}
             Icon={GitHubIcon}
@@ -152,12 +152,12 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
       </fieldset>
 
       <fieldset className="min-w-0">
-        <legend className="mb-2 text-xl font-medium">Currículo</legend>
+        <legend className="mb-4 text-xl font-medium">Currículo</legend>
         <ResumeUploadInput resumeUrl={user.resumeUrl} />
       </fieldset>
 
       <fieldset>
-        <legend className="mb-2 text-xl font-medium">
+        <legend className="mb-4 text-xl font-medium">
           Habilidades registradas
         </legend>
         <SkillsDropdown

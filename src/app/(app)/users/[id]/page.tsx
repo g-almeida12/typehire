@@ -15,7 +15,7 @@ export default function ProfilePage(props: PageProps<"/users/[id]">) {
     <main className="w-full max-w-lg pb-4 mx-auto">
       <div className="mt-4 mb-8">
         <BackButton />
-      </div>
+      </div>  
 
       <Suspense fallback={<SkeletonProfileContent />}>
         <ProfileContent params={props.params} />

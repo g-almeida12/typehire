@@ -17,7 +17,7 @@ export function CompanyMembersSection({
   )[0];
 
   return (
-    <section className="w-full mt-8">
+    <section className="w-full">
       <h2 className="mb-2 text-xl font-medium">
         {userRole !== "USER" ? "Sua equipe" : "Nossa equipe"}
       </h2>

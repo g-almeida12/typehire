@@ -23,8 +23,8 @@ export default async function JobApplicationsPage(
     <div className="flex min-h-0 flex-col md:h-dvh">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col pb-4">
-        <section className="w-full max-w-lg pb-4 mx-auto">
-          <div className="mt-10 mb-7">
+        <section className="w-full max-w-lg mx-auto">
+          <div className="mt-4 mb-2">
             <BackButton />
           </div>
 
@@ -33,10 +33,10 @@ export default async function JobApplicationsPage(
           </Suspense>
         </section>
 
-        <hr className="mt-8 mb-4 border-background-500 md:mb-0" />
+        <hr className="mt-3 mb-6 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-          <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto">
+          <section className="min-w-0 md:pr-2 md:overflow-y-auto">
             <Suspense fallback={null}>
               <CandidateListContent
                 params={props.params}
@@ -45,7 +45,7 @@ export default async function JobApplicationsPage(
             </Suspense>
           </section>
 
-          <div className="relative min-w-0 md:pt-12 md:overflow-y-auto">
+          <div className="relative min-w-0 md:pt-10 md:overflow-y-auto">
             <Suspense
               fallback={<SkeletonProfileContent /> }
             >
@@ -69,7 +69,7 @@ async function JobHeader({ params }: { params: Params }) {
   return (
     <>
       <CompanyProfile company={jobResponse.data.company} type="readonly" />
-      <p className="mt-3 text-xl font-semibold">{jobResponse.data.title}</p>
+      <p className="mt-8 text-xl font-semibold">{jobResponse.data.title}</p>
       <JobInfoTags
         level={jobResponse.data.level}
         modality={jobResponse.data.modality}
