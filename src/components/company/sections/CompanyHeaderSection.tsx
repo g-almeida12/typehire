@@ -1,7 +1,7 @@
 import { InfoTag } from "@/components/common/InfoTag";
-import ReactMarkdown from "react-markdown";
 import { CompanyProfile } from "../CompanyProfile";
 import { CompanyResponsePayload } from "@/lib/modules/company";
+import { ExpandableText } from "@/components/common/ExpandableText";
 
 interface CompanyHeaderSectionProps {
   userRole: "USER" | "CREATOR" | "MEMBER";
@@ -26,9 +26,7 @@ export function CompanyHeaderSection({
       />
 
       <h2 className="mt-8 mb-4 text-xl font-medium">Sobre a empresa</h2>
-      <div className="space-y-4 leading-relaxed">
-        <ReactMarkdown>{company.bio}</ReactMarkdown>
-      </div>
+      <ExpandableText>{company.bio}</ExpandableText>
     </section>
   );
 }

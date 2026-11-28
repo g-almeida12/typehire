@@ -2,6 +2,7 @@ import { UserPublicResponsePayload } from "@/lib/modules/user";
 import { PhoneIcon, PinIcon } from "@/components/icons";
 import { UserProfile } from "../UserProfile";
 import { UserResume } from "../UserResume";
+import { ExpandableText } from "@/components/common/ExpandableText";
 
 interface ProfileHeaderSectionProps {
   user: UserPublicResponsePayload;
@@ -32,7 +33,9 @@ export function ProfileHeaderSection({
       <UserResume name={user.name} resumeUrl={user.resumeUrl} />
 
       {/* Bio */}
-      <p className="mt-4">{user.bio ?? ""}</p>
+      <div className="mt-4">
+        <ExpandableText>{user.bio ?? ""}</ExpandableText>
+      </div>
     </section>
   );
 }

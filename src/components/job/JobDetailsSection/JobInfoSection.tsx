@@ -1,3 +1,4 @@
+import { ExpandableText } from "@/components/common/ExpandableText";
 import { CheckIcon, XIcon } from "@/components/icons";
 import { Skill } from "@/database/generated/enums";
 import { JobResponsePayload } from "@/lib/modules/job";
@@ -68,7 +69,7 @@ export function JobInfoSection({ job, skills }: JobInfoSectionProps) {
       <section>
         <h2 className="mb-2 mt-8 text-xl font-medium">Descrição da vaga</h2>
         <div className="prose prose-invert -mb-4 overflow-x-hidden">
-          <ReactMarkdown>{job.description}</ReactMarkdown>
+          <ExpandableText>{job.description}</ExpandableText>
         </div>
       </section>
     </div>
