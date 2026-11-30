@@ -7,6 +7,7 @@ import {
   JobType,
   CompanySize,
 } from "@/database/generated/enums";
+import { optionalEnumField, optionalStringField } from "../common/schemas";
 
 const JobBaseSchema = z.object({
   title: z.string().min(5, "Título deve ter no mínimo 5 caracteres."),
@@ -103,16 +104,19 @@ function validateJobSchema(
   }
 }
 
-export const JobFormFilterSchema = z
-  .object({
-    title: z.string(),
-    type: z.enum(JobType).transform((val) => val ?? undefined),
-    level: z.enum(JobLevel).transform((val) => val ?? undefined),
-    modality: z.enum(JobModality).transform((val) => val ?? undefined),
-    skills: z.array(z.enum(Skill)).transform((arr) => [...new Set(arr)]),
-    companyId: z.string(),
-  })
-  .partial();
+export const JobFormFilterSchema = z.object({
+  title: optionalStringField,
+  type: optionalEnumField(Object.values(JobType)),
+  level: optionalEnumField(Object.values(JobLevel)),
+  modality: optionalEnumField(Object.values(JobModality)),
+  skills: z
+    .array(z.enum(Skill))
+    .optional()
+    .transform((arr) =>
+      arr && arr.length > 0 ? [...new Set(arr)] : undefined,
+    ),
+  companyId: optionalStringField,
+});
 export type JobFormFilterInputPayload = z.input<typeof JobFormFilterSchema>;
 export type JobFormFilterOutputPayload = z.output<typeof JobFormFilterSchema>;
 

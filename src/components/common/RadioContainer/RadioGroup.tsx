@@ -22,7 +22,7 @@ export function RadioGroup<T extends string>({
         {values.map((value) => (
           <label
             key={`${registration.name}-${value}`}
-            className="flex cursor-pointer items-center gap-3 rounded-md px-1 py-1 text-background-100 hover:bg-background-800 has-checked:bg-background-800"
+            className="flex cursor-pointer items-center gap-3 rounded-md px-1 py-1 text-background-100 hover:bg-background-700 has-checked:bg-background-700"
           >
             <input
               type="radio"

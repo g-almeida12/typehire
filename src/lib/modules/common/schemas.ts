@@ -16,3 +16,15 @@ export const PaginationSchema = z.object({
     .default(10),
 });
 export type PaginationPayload = z.infer<typeof PaginationSchema>;
+
+export const optionalStringField = z
+  .union([z.string(), z.null(), z.undefined()])
+  .transform((val) => (!val || val === "" ? undefined : val))
+  .optional();
+
+export const optionalEnumField = (enumValues: string[]) =>
+  z
+    .union([z.string(), z.null(), z.undefined()])
+    .transform((val) => (!val || val === "" ? undefined : val))
+    .pipe(z.enum(enumValues).optional())
+    .optional();

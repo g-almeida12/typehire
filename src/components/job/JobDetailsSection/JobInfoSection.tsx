@@ -3,7 +3,6 @@ import { CheckIcon, XIcon } from "@/components/icons";
 import { Skill } from "@/database/generated/enums";
 import { JobResponsePayload } from "@/lib/modules/job";
 import { SKILL_LABELS } from "@/utils/mappers";
-import ReactMarkdown from "react-markdown";
 
 interface JobInfoSectionProps {
   job: JobResponsePayload;
