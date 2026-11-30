@@ -8,7 +8,7 @@ import {
 import { APP_URLS } from "@/utils/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { GoogleOAuthButton } from "./GoogleOAuthButton";
 import Link from "next/link";
@@ -23,6 +23,7 @@ export function RegisterForm() {
     handleSubmit,
     setError,
     register,
+    reset,
   } = useForm<AuthRegisterPayload>({
     defaultValues: {
       email: "",
@@ -35,6 +36,11 @@ export function RegisterForm() {
   const [isRedirecting, startTransition] = useTransition();
   const router = useRouter();
   const isBusy = isSubmitting || isRedirecting;
+
+  // Clear form fields on component mount
+  useEffect(() => {
+    reset({ email: "", name: "", image: null, password: "" });
+  }, [reset]);
 
   const handleSignUpByEmail = async (data: AuthRegisterPayload) => {
     try {

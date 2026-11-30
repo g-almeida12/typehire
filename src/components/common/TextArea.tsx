@@ -2,6 +2,7 @@
 
 import { MessageTextIcon, QuestionMarkIcon } from "@/components/icons";
 import { forwardRef, TextareaHTMLAttributes } from "react";
+import { ErrorMessage } from "./ErrorMessage";
 
 interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   label: string;
@@ -45,9 +46,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextareaProps>(
           )}
         </div>
 
-        {error && (
-          <p className="text-left text-sm text-red-500 w-full">{error}</p>
-        )}
+        {error && <ErrorMessage message={error} />}
       </div>
     );
   },

@@ -8,7 +8,7 @@ import {
 import { APP_URLS } from "@/utils/constants";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Input } from "../common/Input";
 import { KeyRoundIcon, MailIcon } from "@/components/icons";
@@ -24,6 +24,7 @@ export function LoginForm() {
     handleSubmit,
     setError,
     register,
+    reset,
   } = useForm<AuthLoginPayload>({
     defaultValues: {
       email: "",
@@ -35,6 +36,14 @@ export function LoginForm() {
   const [isRedirecting, startTransition] = useTransition();
   const router = useRouter();
   const isBusy = isSubmitting || isRedirecting;
+
+  // Clear form fields on component mount
+  useEffect(() => {
+    reset({
+      email: "",
+      password: "",
+    });
+  }, [reset]);
 
   const handleSignInByEmail = async (data: AuthLoginPayload) => {
     try {

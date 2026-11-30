@@ -23,7 +23,7 @@ import { JobTypeDropdown } from "./JobTypeDropdown";
 import { JobModalityDropdown } from "./JobModalityDropdown";
 import { SkillsDropdown } from "../common/SkillsDropdown";
 import { SkillList } from "../common/SkillList";
-import { useTransition } from "react";
+import { useEffect, useTransition } from "react";
 import { JobModality } from "@/database/generated/enums";
 import { ErrorMessage } from "../common/ErrorMessage";
 
@@ -39,6 +39,7 @@ export function JobForm({ job, companyId }: JobFormProps) {
     setValue,
     handleSubmit,
     register,
+    reset,
     control,
   } = useForm<JobClientCreatePayload | JobUpdatePayload>({
     defaultValues: job ?? {
@@ -65,6 +66,20 @@ export function JobForm({ job, companyId }: JobFormProps) {
         : "hourly"
     : undefined;
   const isBusy = isSubmitting || isRedirecting;
+
+  // Clear form fields on component mount
+  useEffect(() => {
+    reset(
+      job ?? {
+        title: "",
+        description: "",
+        modality: "REMOTE",
+        type: "FULL_TIME",
+        level: "INTERN",
+        skills: [],
+      },
+    );
+  }, [reset]);
 
   const handleButtonClick = async (
     data: JobClientCreatePayload | JobUpdatePayload,

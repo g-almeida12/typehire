@@ -63,7 +63,9 @@ export function ProfileUpdateForm({ user }: ProfileUpdateFormProps) {
     >
       {errors.root?.message && <ErrorMessage message={errors.root?.message} />}
       <fieldset>
-        <legend className="mb-4 text-xl font-medium">Informações pessoais</legend>
+        <legend className="mb-4 text-xl font-medium">
+          Informações pessoais
+        </legend>
         <div className="space-y-4">
           <Input
             {...register("name")}
