@@ -5,7 +5,7 @@ export default function PrivacyPolicyPage() {
         Política de Privacidade
       </h1>
       <p className="text-sm text-background-400">
-        Última atualização: Outubro de 2026
+        Última atualização: Novembro de 2026
       </p>
 
       <section className="flex flex-col gap-3">
@@ -23,7 +23,7 @@ export default function PrivacyPolicyPage() {
         <p>Coletamos os seguintes tipos de informações:</p>
         <ul className="list-disc pl-6 flex flex-col gap-2">
           <li>
-            <strong>Dados de Cadastro:</strong> Nome, e-mail, CPF, senha,
+            <strong>Dados de Cadastro:</strong> Nome, e-mail, senha,
             telefone e dados de perfil profissional ou empresarial.
           </li>
           <li>
