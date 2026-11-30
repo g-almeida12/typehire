@@ -11,7 +11,7 @@ export default function JobsPage(props: PageProps<"/jobs">) {
   return (
     <div className="flex min-h-0 flex-col md:h-dvh">
       <Navbar />
-      <main className="flex min-h-0 flex-1 flex-col pb-4">
+      <main className="flex min-h-0 flex-1 flex-col">
         <div className="min-h-0 mt-10 mb-4 shrink-0">
           <Greeting />
         </div>
@@ -22,13 +22,13 @@ export default function JobsPage(props: PageProps<"/jobs">) {
         <hr className="opacity-0 md:opacity-100 mt-8 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-          <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto">
+          <section className="min-w-0 pb-4 md:pr-2 md:pt-2 md:overflow-y-auto">
             <Suspense fallback={null}>
               <JobListContent searchParams={props.searchParams} />
             </Suspense>
           </section>
 
-          <div className="relative min-w-0 md:pt-2 md:overflow-y-auto">
+          <div className="relative min-w-0 pb-4 md:pt-2 md:overflow-y-auto">
             <JobDetailsSection searchParams={props.searchParams} />
           </div>
         </div>
