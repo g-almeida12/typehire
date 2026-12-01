@@ -17,7 +17,7 @@ export function ToastContainer({ toasts, onRemoveToast }: ToastContainerProps) {
 
   return (
     <aside
-      className="fixed top-4 z-1000 flex flex-col items-center gap-1 max-w-sm w-full m-auto "
+      className="fixed top-4 z-1000 flex flex-col items-center gap-1 w-full m-auto "
       aria-label="Notificações"
     >
       {toasts.map((t) => (
