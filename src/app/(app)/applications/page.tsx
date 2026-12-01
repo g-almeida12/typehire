@@ -30,13 +30,13 @@ export default async function ApplicationsPage(
         <hr className="mt-3 mb-6 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-          <section className="min-w-0 md:pr-2 md:overflow-y-auto">
+          <section className="min-w-0 pb-4 md:pr-2 md:overflow-y-auto">
             <Suspense fallback={<ApplicationListFallback />}>
               <ApplicationListContent props={props} />
             </Suspense>
           </section>
 
-          <div className="relative min-w-0 md:pt-9 md:overflow-y-auto">
+          <div className="relative min-w-0 pb-4 md:overflow-y-auto">
             <JobDetailsSection searchParams={props.searchParams} />
           </div>
         </div>
@@ -52,12 +52,12 @@ async function ApplicationListContent({
 }) {
   const searchParams = await props.searchParams;
   const {jobId, ...filter} = ApplicationURLFilterSchema.parse(searchParams);
-  const applicationResponse = await getApplicationsAction(filter, {
+  const appResponse = await getApplicationsAction(filter, {
     page: 1,
     size: 10,
   });
 
-  if (!applicationResponse.success) {
+  if (!appResponse.success) {
     return (
       <div className="flex flex-col items-center justify-center px-4 text-center">
         <p className="text-background-300 text-lg/[22px]">
@@ -72,10 +72,10 @@ async function ApplicationListContent({
 
   return (
     <div>
-      {applicationResponse.data.pagination.total > 0 && (
+      {appResponse.data.pagination.total > 0 && (
         <p className="mb-3 text-background-300">
-          {applicationResponse.data.pagination.total}{" "}
-          {applicationResponse.data.pagination.total === 1
+          {appResponse.data.pagination.total}{" "}
+          {appResponse.data.pagination.total === 1
             ? "candidatura encontrada"
             : "candidaturas encontradas"}
           .
