@@ -13,7 +13,7 @@ import {
   JOB_TYPE_LABELS,
 } from "@/utils/mappers";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "./Button";
@@ -22,6 +22,8 @@ import { RadioGroup } from "./RadioContainer/RadioGroup";
 import { useClickOutside } from "@/lib/hooks/useClickOutside";
 
 export function SearchInput({ placeholder }: { placeholder: string }) {
+  const searchRef = useRef<HTMLFormElement>(null);
+  useClickOutside(searchRef, () => setIsFilterOpen(false));
   const { register, handleSubmit, reset } = useForm<
     JobFormFilterInputPayload,
     unknown,
@@ -35,11 +37,15 @@ export function SearchInput({ placeholder }: { placeholder: string }) {
     },
   });
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [isRouterLoading, startRouterTransition] = useTransition();
   const [isFilterOpen, setIsFilterOpen] = useState<boolean>(false);
   const [resetKey, setResetKey] = useState<number>(0);
-  const searchRef = useRef<HTMLFormElement>(null);
-  useClickOutside(searchRef, () => setIsFilterOpen(false));
+  const activeFilters = Array.from(searchParams.entries()).filter(
+    ([key, value]) =>
+      !["title", "jobId", "companyId", "skills"].includes(key) &&
+      value.trim() !== "",
+  );
 
   const handleSearchSubmit = (filter: JobFormFilterOutputPayload) => {
     const params = new URLSearchParams();
@@ -76,8 +82,8 @@ export function SearchInput({ placeholder }: { placeholder: string }) {
     >
       {/* Search bar */}
       <div
-        className={`flex max-w-full flex-row items-center justify-between gap-1 rounded-md px-1 py-1 text-background-800 ${
-          isRouterLoading ? "bg-background-500" : "bg-background-400"
+        className={`flex max-w-full flex-row items-center justify-between gap-1 rounded-full px-1 py-1 text-background-100 ${
+          isRouterLoading ? "bg-background-800" : "bg-background-700"
         }`}
       >
         <div className="flex min-w-0 w-full flex-row items-center gap-1">
@@ -91,7 +97,7 @@ export function SearchInput({ placeholder }: { placeholder: string }) {
           </button>
           <input
             type="search"
-            className="min-w-0 w-full text-background-900 placeholder:text-background-600 focus:outline-none"
+            className="min-w-0 w-full text-background-100 placeholder:text-background-300 focus:outline-none"
             placeholder={placeholder}
             {...register("title")}
             onKeyDown={(e) => {
@@ -106,13 +112,16 @@ export function SearchInput({ placeholder }: { placeholder: string }) {
 
         <button
           type="button"
-          className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center"
+          className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center"
           onClick={() => setIsFilterOpen((prev) => !prev)}
           aria-controls="search-filter"
           aria-expanded={isFilterOpen}
           aria-label="Abrir filtro de pesquisa"
         >
           <SlidersIcon size={24} aria-hidden="true" />
+          {activeFilters.length > 0 && (
+            <span className="absolute bottom-1.5 right-1.5 size-3 rounded-full border-2 border-background-700 bg-accent-100"></span>
+          )}
         </button>
       </div>
 
@@ -140,15 +149,14 @@ export function SearchInput({ placeholder }: { placeholder: string }) {
             registration={register("type")}
           />
 
-          <div className="flex flex-col gap-2 border-t border-background-700 pt-4">
+          <div className="flex flex-col gap-2 border-t border-background-500 pt-4">
             <Button text="Pesquisar" type="submit" />
-            <button
+            <Button
+              text="limpar filtros"
               type="button"
               onClick={handleClearFilters}
-              className="cursor-pointer py-2 text-accent-300 hover:text-accent-200"
-            >
-              Limpar filtros
-            </button>
+              variant="ghost"
+            />
           </div>
         </RadioContainer>
       )}
