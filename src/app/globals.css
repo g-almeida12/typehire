@@ -34,10 +34,6 @@ body {
   font-family: var(--font-poppins);
 }
 
-main {
-  padding-inline: 1rem;
-}
-
 dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.7);
 }
