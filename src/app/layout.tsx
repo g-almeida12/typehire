@@ -25,7 +25,7 @@ export default function RootLayout({
       lang="pt-br"
       className={`${poppins.variable} h-full antialiased bg-background-1000`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="min-h-full flex flex-col px-4 md:px-8" suppressHydrationWarning>
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
