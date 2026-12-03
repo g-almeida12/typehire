@@ -108,11 +108,36 @@ export function LoginForm() {
           />
         </div>
 
-        <Button
-          text={isBusy ? "Conectando-se..." : "Conecte-se"}
-          variant="primary"
-          disabled={isBusy}
-        />
+        <div className="space-y-3">
+          <div>
+              <p className="text-sm text-background-300 text-left">
+                Ao continuar, concordo que li e aceito os{" "}
+                <Link
+                  href={APP_URLS.CONDITIONS}
+                  className="font-medium text-accent-100 cursor-pointer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Termos de Condições
+                </Link>{" "}
+                e a{" "}
+                <Link
+                  href={APP_URLS.PRIVACY}
+                  className="font-medium text-accent-100 cursor-pointer"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Política de Privacidade
+                </Link>
+                .
+              </p>
+            </div>
+          <Button
+            text={isBusy ? "Conectando-se..." : "Conecte-se"}
+            variant="primary"
+            disabled={isBusy}
+          />
+        </div>
       </form>
 
       <div className="relative mt-12">

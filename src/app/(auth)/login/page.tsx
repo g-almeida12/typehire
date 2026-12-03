@@ -31,22 +31,27 @@ export default function LoginPage() {
           {/* Image */}
           <aside
             aria-hidden
-            className="hidden w-full bg-background-900 text-center lg:flex"
+            inert
+            className="relative hidden w-full overflow-hidden bg-background-900 text-center lg:flex"
           >
-            <div className="max-w-md mx-auto flex flex-1 flex-col items-center">
-              <div className="flex-1">
-                <Image
-                  src="/images/login-illustration.svg"
-                  alt=""
-                  width={500}
-                  height={500}
-                  loading="lazy"
-                />
+            {/* Background */}
+            <div className="absolute inset-0 bg-[radial-gradient(circle,var(--color-background-700)_1px,transparent_1px)] bg-size-[24px_24px] mask-[radial-gradient(ellipse_at_center,black_30%,transparent_80%)]"></div>
 
-                <h2 className="text-2xl font-medium">
+            <div className="relative mx-auto flex max-w-md flex-1 flex-col items-center">
+              <div className="flex flex-1 flex-col items-center">
+                  <Image
+                    src="/images/login-illustration.svg"
+                    alt=""
+                    width={500}
+                    height={500}
+                    loading="lazy"
+                    className="relative z-10 h-full w-full object-contain"
+                  />
+
+                <h2 className="text-3xl font-semibold tracking-tight">
                   Acompanhe cada candidatura em um só lugar
                 </h2>
-                <p className="mt-2 text-background-300">
+                <p className="mt-3 max-w-sm text-background-300">
                   Encontre vagas de tecnologia e veja o status de cada processo
                   seletivo.
                 </p>
@@ -54,7 +59,7 @@ export default function LoginPage() {
 
               <a
                 href="https://storyset.com/job"
-                className="mt-10 mb-4 text-[12px] text-background-300 text-center"
+                className="mt-10 mb-4 text-[12px] text-background-400 hover:text-background-300"
               >
                 Job illustrations by Storyset
               </a>

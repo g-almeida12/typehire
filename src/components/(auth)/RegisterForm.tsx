@@ -104,7 +104,7 @@ export function RegisterForm() {
           />
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="space-y-3">
           <div>
             <p className="text-sm text-background-300 text-left">
               Ao continuar, concordo que li e aceito os{" "}
