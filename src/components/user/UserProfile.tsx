@@ -22,32 +22,29 @@ export function UserProfile({
       : user.name.split(" ")[0][0] + user.name.split(" ")[0][1];
 
   return (
-    <div className="max-w-full flex flex-1 flex-row items-start justify-between">
-      <div
-        className={`flex flex-1 flex-row gap-2 ${type === "readonly" ? "max-w-full" : "max-w-[calc(100%-20px)]"} ${type === "list" ? "items-center" : "items-start"}`}
-      >
+    <div
+      className={`min-w-0 flex flex-row gap-4 ${type === "list" ? "items-center" : "items-start"}`}
+    >
+      <div className="min-w-0 flex flex-1 flex-row gap-2">
         {/* Profile avatar */}
         <div
           className={`shrink-0 flex justify-center items-center rounded-full bg-accent-600 ${type === "list" ? "size-10" : "size-12.5"}`}
-          aria-label="Avatar com iniciais do nome"
+          aria-hidden
         >
-          <span
-            className="text-xl/[20px] font-semibold text-accent-100"
-            aria-hidden="true"
-          >
+          <span className="text-xl/[20px] font-semibold text-accent-100">
             {userAvatar}
           </span>
         </div>
 
         {/* User name and email */}
-        <div className="max-w-[calc(100%-50px-1rem)] flex flex-col gap-0">
+        <div className={`min-w-0 shrink flex flex-col gap-0`}>
           <p
             className={`font-medium truncate text-bg-1000 ${type === "list" ? "text-base" : "text-lg"}`}
           >
             {user.name} {isCurrentUserProfile && "(Você)"}
           </p>
           <p
-            className={`-mt-px text-sm italic truncate ${type === "list" && "font-normal text-back"}`}
+            className={`-mt-px text-sm italic truncate ${type === "list" ? "font-normal text-back" : ""}`}
           >
             {user.email}
           </p>
