@@ -15,16 +15,19 @@ export default async function ApplicationsPage(
   props: PageProps<"/applications">,
 ) {
   return (
-    <div className="flex min-h-0 flex-col md:h-dvh">
+    <div className="flex min-h-0 flex-col md:h-dvh lg:max-w-6xl lg:mx-auto">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col pb-4">
-        <section className="w-full max-w-lg mx-auto">
-          <div className="mt-4 mb-8">
-            <BackButton />
-          </div>
+        <div className="mt-4 mb-8">
+          <BackButton />
+        </div>
 
-          <h1 className="mb-4 text-xl font-medium">Suas candidaturas</h1>
-          <ApplicationFilterDropdown />
+        <section className="grid max-w-md md:max-w-none md:grid-cols-[minmax(320px,1fr)_2fr] md:gap-4">
+          <div className="md:pr-2">
+            <h1 className="mb-4 text-xl font-medium">Suas candidaturas</h1>
+            <ApplicationFilterDropdown />
+          </div>
+          <div></div>
         </section>
 
         <hr className="mt-3 mb-6 border-background-500" />
@@ -51,7 +54,7 @@ async function ApplicationListContent({
   props: PageProps<"/applications">;
 }) {
   const searchParams = await props.searchParams;
-  const {jobId, ...filter} = ApplicationURLFilterSchema.parse(searchParams);
+  const { jobId, ...filter } = ApplicationURLFilterSchema.parse(searchParams);
   const appResponse = await getApplicationsAction(filter, {
     page: 1,
     size: 10,

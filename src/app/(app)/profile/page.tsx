@@ -28,7 +28,7 @@ async function ProfileContent() {
 
   return (
     <div className="grid w-full flex-1 md:min-h-0 md:gap-4 md:grid-cols-[minmax(320,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-      <div className="min-w-0 mb-4 md:min-h-0 md:ml-4 md:p-2 md:rounded-md md:overflow-y-auto">
+      <div className="min-w-0 mb-4 md:min-h-0 md:p-2 md:rounded-md md:overflow-y-auto">
         <ProfileHeaderSection user={user} userProfileType="edit" />
       </div>
 

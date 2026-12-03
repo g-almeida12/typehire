@@ -43,8 +43,8 @@ async function JobContent({ searchParams }: { searchParams: SearchParams }) {
         : "USER";
 
   return (
-    <section className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background-1000 md:static md:z-auto md:p-2 md:pb-4 md:overscroll-auto md:border md:rounded-md md:border-background-500">
-      <div className="md:hidden">
+    <section className="fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-background-1000 md:static md:z-auto md:pb-4 md:overscroll-auto md:border md:rounded-md md:border-background-500">
+      <div className="px-4 md:hidden md:p-0">
         <Navbar />
       </div>
       <div className="p-4 md:p-2">

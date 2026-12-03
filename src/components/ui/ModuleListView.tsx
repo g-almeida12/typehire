@@ -144,7 +144,7 @@ export function ModuleListView<TModule, TFilter>({
 
   return (
     <div>
-      <ul className="flex flex-col gap-2 w-full max-w-md mx-auto">
+      <ul className="flex flex-col gap-2 w-full">
         {modules.map((m, idx) => (
           <li key={`module-view-${idx}`}>{renderItem(m)}</li>
         ))}
