@@ -22,28 +22,35 @@ export default function CompanyJobsPage(
   props: PageProps<"/companies/[id]/jobs">,
 ) {
   return (
-    <div className="flex min-h-0 flex-col md:h-dvh">
+    <div className="flex min-h-0 flex-col md:h-dvh max-w-6xl mx-auto">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col pb-4">
-        <section className="w-full max-w-lg mx-auto">
-          <div className="min-h-0 mt-4 mb-8 shrink-0">
-            <Suspense fallback={<CompanyHeaderFallback />}>
-              <CompanyJobsHeader props={props} />
-            </Suspense>
-          </div>
+        <div className="mt-4">
+          <BackButton />
+        </div>
 
-          <div className="shrink-0 ">
-            <h1 className="mb-2 mt-8 text-lg text-left text-background-300">
-              Pesquise por vagas
-            </h1>
-            <SearchInput placeholder="Encontre sua próxima vaga" />
+        <section className="grid max-w-sm md:max-w-none md:grid-cols-[minmax(320px,1fr)_2fr] md:gap-4">
+          <div className="md:pr-2">
+            <div className="min-h-0 mt-4 mb-8 shrink-0">
+              <Suspense fallback={<CompanyHeaderFallback />}>
+                <CompanyJobsHeader props={props} />
+              </Suspense>
+            </div>
+
+            <div className="shrink-0 ">
+              <h1 className="mb-2 mt-8 text-lg text-left text-background-300">
+                Pesquise por vagas
+              </h1>
+              <SearchInput placeholder="Encontre sua próxima vaga" />
+            </div>
           </div>
+          <div></div>
         </section>
 
         <hr className="mt-3 mb-6 border-background-500" />
 
         <div className="grid min-h-dvh flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
-          <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto">
+          <section className="min-w-0 md:pr-2 md:pt-2 md:overflow-y-auto md:pb-8">
             <Suspense fallback={null}>
               <JobListContent
                 params={props.params}
@@ -52,7 +59,7 @@ export default function CompanyJobsPage(
             </Suspense>
           </section>
 
-          <div className="relative min-w-0 md:pt-2 md:overflow-y-auto">
+          <div className="relative min-w-0 md:pt-2 md:overflow-y-auto md:pb-8">
             <JobDetailsSection searchParams={props.searchParams} />
           </div>
         </div>
@@ -90,8 +97,6 @@ async function CompanyJobsHeader({
   return (
     <div>
       <div className="h-6 flex flex-row items-center justify-between">
-        <BackButton />
-
         {USER_ROLE !== "USER" && (
           <Link
             href={APP_URLS.JOB_CREATE(companyId)}

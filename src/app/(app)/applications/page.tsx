@@ -22,7 +22,7 @@ export default async function ApplicationsPage(
           <BackButton />
         </div>
 
-        <section className="grid max-w-md md:max-w-none md:grid-cols-[minmax(320px,1fr)_2fr] md:gap-4">
+        <section className="grid max-w-sm md:max-w-none md:grid-cols-[minmax(320px,1fr)_2fr] md:gap-4">
           <div className="md:pr-2">
             <h1 className="mb-4 text-xl font-medium">Suas candidaturas</h1>
             <ApplicationFilterDropdown />

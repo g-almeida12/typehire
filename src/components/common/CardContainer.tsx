@@ -26,7 +26,7 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 
 function Card({ children, ...props }: CardProps) {
   const { className, ...others } = props;
-  const baseStyles = "h-full max-w-md rounded-lg bg-background-900 p-2";
+  const baseStyles = "h-full rounded-lg bg-background-900 p-2";
   return (
     <div className={`${baseStyles} ${className}`} {...others}>
       {children}
