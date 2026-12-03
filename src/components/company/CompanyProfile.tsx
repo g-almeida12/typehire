@@ -57,7 +57,7 @@ export function CompanyProfile({
             {showCompanySize && `(${COMPANY_SIZE_LABELS[company.size!]})`}
           </p>
 
-          <p className="-mt-0.5 pr-1 text-sm text-background-300 italic truncate">
+          <p className={"w-full min-w-0 -mt-0.5 pr-1 text-sm text-background-300 italic truncate"}>
             {showUserMembership ? (
               USER_MEMBERSHIP_MAP[showUserMembership]
             ) : visualOnlyWebsiteLink ? (

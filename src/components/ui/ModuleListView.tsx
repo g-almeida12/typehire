@@ -171,7 +171,7 @@ export function ModuleListView<TModule, TFilter>({
 
           if (!hasMore) {
             return (
-              <p className="text-left text-sm text-background-300">
+              <p className={`text-left text-sm text-background-300 ${modules.length > 0 ? "mt-2" : ""}`}>
                 {modulesListEndMessage}
               </p>
             );

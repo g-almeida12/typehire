@@ -34,7 +34,6 @@ export function JobCard({ job, navigateTo }: JobCardProps) {
       <div>
         {/* Job and company profile */}
         <div className="flex flex-col gap-2">
-          {/* Company image and name */}
           <CompanyProfile company={job.company} type="readonly" />
           <div className="max-w-full flex flex-col gap-0">
             <p className="text-lg/[24px] font-semibold tracking-wide">
