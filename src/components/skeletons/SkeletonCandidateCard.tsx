@@ -1,5 +1,5 @@
 import { FileIcon } from "../icons";
-import { SkeletonUserProfile, SkeletonSocialMedias } from "./";
+import { SkeletonUserProfile, SkeletonSocialMedias, SkeletonText } from "./";
 
 export function SkeletonCandidateCard() {
   return (
@@ -15,8 +15,8 @@ export function SkeletonCandidateCard() {
       <SkeletonSocialMedias size="small" />
 
       <div className="flex flex-row justify-between items-baseline mt-6">
-        <span className="h-7 w-30 rounded-md bg-background-200 animate-pulse"></span>
-        <span className="h-3 w-15 rounded-sm bg-background-400 animate-pulse"></span>
+        <SkeletonText customClassName="h-7 w-30 rounded-md bg-background-200" />
+        <SkeletonText customClassName="h-3 w-15 rounded-sm bg-background-500" />
       </div>
     </div>
   );

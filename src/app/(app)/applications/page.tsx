@@ -53,7 +53,6 @@ async function ApplicationListContent({
 }: {
   props: PageProps<"/applications">;
 }) {
-  await new Promise((rsl) => setTimeout(rsl, 1000000));
   const searchParams = await props.searchParams;
   const { jobId, ...filter } = ApplicationURLFilterSchema.parse(searchParams);
   const appResponse = await getApplicationsAction(filter, {

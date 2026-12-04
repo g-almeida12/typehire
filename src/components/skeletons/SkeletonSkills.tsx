@@ -1,14 +1,14 @@
+import { SkeletonText } from "./SkeletonText";
+
 export function SkeletonSkills() {
   return (
     <div className="flex flex-row flex-wrap gap-2">
-      <span className="block w-20 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-25 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-22 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-30 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-29 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-21 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-22 h-5 rounded-sm bg-background-700 animate-pulse"></span>
-      <span className="block w-24 h-5 rounded-sm bg-background-700 animate-pulse"></span>
+      {[20, 25, 22, 30, 29, 21, 23, 24].map((w) => (
+        <SkeletonText
+          customClassName={`w-${w} h-5 rounded-sm bg-background-700`}
+          key={`skill-${w}`}
+        />
+      ))}
     </div>
   );
 }

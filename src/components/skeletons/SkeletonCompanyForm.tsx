@@ -24,18 +24,17 @@ export function SkeletonCompanyForm() {
         <SkeletonText customClassName="w-40 h-4 mb-5 rounded-sm bg-background-200" />
 
         <SkeletonInput variant="input" />
-        <ul className="flex flex-row flex-wrap gap-0 mt-4 rounded-md bg-background-700">
+        <div className="flex flex-row flex-wrap gap-0 mt-4 rounded-md bg-background-700">
           {Array.from({ length: 2 }).map((_, idx) => (
-            <li
+            <div
               className="w-full rounded-sm px-2 py-1 bg-background-700"
               key={`user-${idx}`}
             >
               {idx >= 1 && <hr className="mb-2 mx-2 text-background-500" />}
-
               <SkeletonUserProfile />
-            </li>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );
