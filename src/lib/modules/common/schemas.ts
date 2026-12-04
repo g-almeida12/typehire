@@ -22,9 +22,10 @@ export const optionalStringField = z
   .transform((val) => (!val || val === "" ? undefined : val))
   .optional();
 
-export const optionalEnumField = (enumValues: string[]) =>
-  z
-    .union([z.string(), z.null(), z.undefined()])
-    .transform((val) => (!val || val === "" ? undefined : val))
-    .pipe(z.enum(enumValues).optional())
-    .optional();
+export const optionalEnumField = <T extends string>(
+  enumSchema: z.ZodType<T>,
+): z.ZodType<T | undefined> =>
+  z.preprocess(
+    (val) => (!val || val === "" ? undefined : val),
+    enumSchema.optional(),
+  );

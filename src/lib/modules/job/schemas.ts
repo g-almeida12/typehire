@@ -106,9 +106,9 @@ function validateJobSchema(
 
 export const JobFormFilterSchema = z.object({
   title: optionalStringField,
-  type: optionalEnumField(Object.values(JobType)),
-  level: optionalEnumField(Object.values(JobLevel)),
-  modality: optionalEnumField(Object.values(JobModality)),
+  type: optionalEnumField(z.enum(JobType)),
+  level: optionalEnumField(z.enum(JobLevel)),
+  modality: optionalEnumField(z.enum(JobModality)),
   skills: z
     .array(z.enum(Skill))
     .optional()
