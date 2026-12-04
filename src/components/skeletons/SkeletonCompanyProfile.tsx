@@ -13,8 +13,8 @@ export function SkeletonCompanyProfile({
       {/* Company name and website */}
       <div className="w-full flex flex-row justify-between items-start">
         <div className="flex flex-col gap-2 max-w-[calc(100%-50px-1rem)]">
-          <span className="block w-60 h-5 rounded-md bg-background-200 animate-pulse"></span>
-          <span className="block w-40 h-3 rounded-sm bg-background-400 animate-pulse"></span>
+          <span className="block w-50 h-5 rounded-md bg-background-200 animate-pulse"></span>
+          <span className="block w-30 h-3 rounded-sm bg-background-400 animate-pulse"></span>
         </div>
 
         {type === "link" && (

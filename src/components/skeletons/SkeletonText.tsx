@@ -11,7 +11,7 @@ export function SkeletonText({
 }: SkeletonTextProps) {
   return (
     <span
-      className={`block h-${height} w-${width} rounded-sm bg-background-300 animate-pulse ${customClassName}`}
+      className={`block h-${height} w-${width} max-w-full rounded-sm bg-background-300 animate-pulse ${customClassName}`}
     ></span>
   );
 }

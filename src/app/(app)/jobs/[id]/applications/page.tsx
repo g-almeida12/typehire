@@ -47,7 +47,7 @@ export default async function JobApplicationsPage(
 
           <div className="relative min-w-0 md:pt-10 md:overflow-y-auto">
             <Suspense
-              fallback={<SkeletonProfileContent /> }
+              fallback={<SkeletonProfileContent isEmbedded />}
             >
               <CandidateDetailsContent searchParams={props.searchParams} />
             </Suspense>

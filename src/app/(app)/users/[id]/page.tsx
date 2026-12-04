@@ -12,10 +12,10 @@ import { Params } from "@/utils/types";
 
 export default function ProfilePage(props: PageProps<"/users/[id]">) {
   return (
-    <main className="w-full max-w-lg pb-4 mx-auto">
+    <main className="min-w-0 flex flex-col w-full pb-4 md:h-dvh lg:max-w-6xl lg:mx-auto">
       <div className="mt-4 mb-8">
         <BackButton />
-      </div>  
+      </div>
 
       <Suspense fallback={<SkeletonProfileContent />}>
         <ProfileContent params={props.params} />
@@ -38,17 +38,26 @@ async function ProfileContent({ params }: { params: Params }) {
 
   const user = userResult.data;
   return (
-    <>
-      <ProfileHeaderSection user={user} />
-
-      <hr className="mt-4 mb-8" />
-
-      <div className="space-y-8">
-        <ProfileSocialMediasSection user={user} />
-        <ProfileSkillsSection skills={user.skills} />
-        <ProfileMembershipsSection companies={user.companies} userId={user.id} />
+    <div className="grid w-full flex-1 md:min-h-0 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
+      <div className="min-w-0 mb-4 md:min-h-0 md:p-2 md:rounded-md md:overflow-y-auto">
+        <ProfileHeaderSection user={user} />
       </div>
-    </>
+
+      <div className="min-w-0 mb-4 md:min-h-0 md:border md:border-background-500 md:ml-4 md:p-2 md:rounded-md md:overflow-y-auto">
+        <hr className="mt-4 mb-8 md:hidden" />
+
+        <div className="lg:max-w-lg">
+          <div className="space-y-8">
+            <ProfileSocialMediasSection user={user} />
+            <ProfileSkillsSection skills={user.skills} />
+            <ProfileMembershipsSection
+              companies={user.companies}
+              userId={user.id}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 
