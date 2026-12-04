@@ -5,7 +5,6 @@ export function SkeletonUserProfile({
 }: {
   type?: "edit" | "link" | "list" | "readonly";
   }) {
-  console.log(type)
   return (
     <div className="w-full flex flex-row gap-2">
       {/* Profile avatar */}

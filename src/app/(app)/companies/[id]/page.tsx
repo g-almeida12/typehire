@@ -10,19 +10,18 @@ import { CompanyHeaderSection } from "@/components/company/sections/CompanyHeade
 import { CompanyJobsSection } from "@/components/company/sections/CompanyJobsSection";
 import { CompanyMembersSection } from "@/components/company/sections/CompanyMembersSection";
 import { Suspense } from "react";
+import { SkeletonCompanyContent } from "@/components/skeletons";
 
 export default function CompanyPage(props: PageProps<"/companies/[id]">) {
   return (
-    <>
+    <div className="flex min-h-0 flex-col md:h-dvh md:max-w-6xl md:mx-auto">
       <Navbar />
-      <main className="w-full max-w-lg pb-4 mx-auto">
-        <Suspense>
-          <section>
-            <CompanyContent params={props.params} />
-          </section>
+      <main className="mx-auto w-full max-w-lg pb-4 md:flex md:min-h-0 md:max-w-none md:flex-1 md:flex-col">
+        <Suspense fallback={<SkeletonCompanyContent />}>
+          <CompanyContent params={props.params} />
         </Suspense>
       </main>
-    </>
+    </div>
   );
 }
 
@@ -50,19 +49,28 @@ async function CompanyContent({ params }: { params: Params }) {
         : "USER";
 
   return (
-    <>
+    <section className="md:flex md:min-h-0 md:flex-1 md:flex-col">
       <CompanyActions company={companyResponse.data} userId={userId!} />
 
-      <div className="space-y-8">
-        <CompanyHeaderSection userRole={USER_ROLE} company={company} />
-        <CompanyJobsSection userRole={USER_ROLE} company={company} />
-        <CompanyMembersSection
-          userRole={USER_ROLE}
-          company={company}
-          currentUserId={userId!}
-        />
+      <div className="grid w-full md:min-h-0 md:flex-1 md:gap-4 md:grid-cols-[minmax(320px,1fr)_2fr] md:grid-rows-[minmax(0,1fr)]">
+        <div className="min-w-0 mb-4 md:min-h-0 md:p-2 md:rounded-md md:overflow-y-auto">
+          <CompanyHeaderSection userRole={USER_ROLE} company={company} />
+        </div>
+
+        <div className="min-w-0 mb-4 md:min-h-0 md:ml-4 md:border md:border-background-500 md:p-2 md:rounded-md md:overflow-y-auto">
+          <div className="lg:max-w-lg">
+            <div className="space-y-8">
+              <CompanyJobsSection userRole={USER_ROLE} company={company} />
+              <CompanyMembersSection
+                userRole={USER_ROLE}
+                company={company}
+                currentUserId={userId!}
+              />
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+    </section>
   );
 }
 
