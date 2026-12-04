@@ -8,6 +8,6 @@ export default defineConfig({
     seed: "node --conditions=react-server --import tsx ./src/database/prisma/seed.ts",
   },
   datasource: {
-    url: env("DATABASE_URL"),
+    url: env("DATABASE_DIRECT_URL"),
   },
 });
