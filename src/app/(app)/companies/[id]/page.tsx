@@ -14,7 +14,7 @@ import { SkeletonCompanyContent } from "@/components/skeletons";
 
 export default function CompanyPage(props: PageProps<"/companies/[id]">) {
   return (
-    <div className="flex min-h-0 flex-col md:h-dvh md:max-w-6xl md:mx-auto">
+    <div className="w-full flex min-h-0 flex-col md:h-dvh md:max-w-6xl md:mx-auto">
       <Navbar />
       <main className="mx-auto w-full max-w-lg pb-4 md:flex md:min-h-0 md:max-w-none md:flex-1 md:flex-col">
         <Suspense fallback={<SkeletonCompanyContent />}>

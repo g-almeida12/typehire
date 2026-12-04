@@ -1,13 +1,16 @@
 import { SkeletonCompanyProfile } from "./SkeletonCompanyProfile";
+import { SkeletonText } from "./SkeletonText";
 
 export function SkeletonJobCard() {
   return (
-    <div className="px-4 py-4 border-y border-y-background-700 not-first:-mt-px">
+    <div className="rounded-lg bg-background-900 p-2">
       {/* Company profile */}
       <SkeletonCompanyProfile />
 
+      <SkeletonText customClassName="w-50 h-5 mb-2 mt-4 rounded-md bg-background-200" />
+
       {/* Job tags */}
-      <div className="flex flex-row gap-2 mt-3">
+      <div className="flex flex-row gap-2 mt-2">
         <span className="w-25 h-7 rounded-md bg-background-700 animate-pulse"></span>
         <span className="w-25 h-7 rounded-md bg-background-700 animate-pulse"></span>
       </div>

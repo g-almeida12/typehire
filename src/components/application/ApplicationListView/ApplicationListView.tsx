@@ -62,7 +62,7 @@ function ApplicationListFallback({
   cardType: "CANDIDATE" | "APPLICATION";
 }) {
   return (
-    <div className="flex flex-col gap-0 -ml-4 w-[calc(100%+2rem)]">
+    <div className="flex flex-col gap-2">
       {Array.from({ length: 4 }).map((_, idx) => {
         if (cardType === "CANDIDATE") {
           return <SkeletonCandidateCard key={`candidate-${idx}`} />;

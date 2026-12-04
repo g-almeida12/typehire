@@ -53,6 +53,7 @@ async function ApplicationListContent({
 }: {
   props: PageProps<"/applications">;
 }) {
+  await new Promise((rsl) => setTimeout(rsl, 1000000));
   const searchParams = await props.searchParams;
   const { jobId, ...filter } = ApplicationURLFilterSchema.parse(searchParams);
   const appResponse = await getApplicationsAction(filter, {
@@ -92,11 +93,8 @@ async function ApplicationListContent({
 
 function ApplicationListFallback() {
   return (
-    <div
-      className="flex flex-col gap-0 -ml-4 w-[calc(100%+2rem)]"
-      aria-busy="true"
-    >
-      {Array.from({ length: 4 }).map((_, idx) => (
+    <div className="flex flex-col gap-2" aria-busy="true">
+      {Array.from({ length: 3 }).map((_, idx) => (
         <SkeletonApplicationCard key={`job-${idx}`} />
       ))}
     </div>

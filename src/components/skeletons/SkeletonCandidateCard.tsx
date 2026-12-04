@@ -3,7 +3,7 @@ import { SkeletonUserProfile, SkeletonSocialMedias } from "./";
 
 export function SkeletonCandidateCard() {
   return (
-    <div className="px-4 py-4 border-y border-y-background-700 not-first:-mt-px">
+    <div className="rounded-lg bg-background-900 p-2">
       <SkeletonUserProfile type="list" />
 
       {/* Resume */}
