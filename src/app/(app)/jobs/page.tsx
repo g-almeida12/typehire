@@ -9,7 +9,7 @@ import { Suspense } from "react";
 
 export default function JobsPage(props: PageProps<"/jobs">) {
   return (
-    <div className="flex min-h-0 flex-col md:h-dvh">
+    <div className="flex min-h-0 flex-col md:h-dvh lg:max-w-6xl lg:mx-auto">
       <Navbar />
       <main className="flex min-h-0 flex-1 flex-col">
         <div className="min-h-0 mt-10 mb-4 shrink-0">

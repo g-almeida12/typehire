@@ -14,9 +14,9 @@ export default async function RegisterPage() {
       <AuthGate>
         <div className="bg-background-1000 min-h-dvh max-w-lg mx-auto lg:max-w-none lg:mx-0 lg:grid lg:grid-cols-[minmax(450px,1fr)_2fr] lg:bg-background-900">
           {/* Form */}
-          <div className="bg-background-1000 lg:rounded-tr-4xl lg:rounded-br-4xl">
+          <div className="p-4 pt-2 md:p-8 md:pt-4 bg-background-1000 lg:rounded-tr-4xl lg:rounded-br-4xl">
             <Navbar onlyBrand />
-            <main className="p-4 md:p-8">
+            <main>
               <h1 className="mt-8 text-2xl font-medium text-left lg:mt-4">
                 Crie sua conta
               </h1>

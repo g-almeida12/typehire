@@ -20,7 +20,7 @@ async function AuthGate({ children }: { children: React.ReactNode }) {
   });
   if (!session?.user) redirect(APP_URLS.REGISTER);
 
-  return children;
+  return <div className="min-h-full flex flex-col px-4 md:px-8">{children}</div>;
 }
 
 export const metadata: Metadata = {
